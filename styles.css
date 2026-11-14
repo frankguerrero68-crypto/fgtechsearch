@@ -459,3 +459,8 @@ img,svg{display:block}
   }
 }
 
+
+/* Homepage technology visual; founder styles retained for other pages. */
+.technology-card{min-width:0;}
+.technology-photo{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:50%;box-shadow:var(--shadow);}
+@media (max-width:800px){.technology-card{width:100%;max-width:380px;justify-self:center;}}
