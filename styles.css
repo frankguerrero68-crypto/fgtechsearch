@@ -464,3 +464,73 @@ img,svg{display:block}
 .technology-card{min-width:0;}
 .technology-photo{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:50%;box-shadow:var(--shadow);}
 @media (max-width:800px){.technology-card{width:100%;max-width:380px;justify-self:center;}}
+
+/* Homepage: full, original navy-and-silver FG Technology Search logo.
+   Scoped to the new header so other pages retain their existing styling. */
+.site-header.logo-header{
+  min-height:116px;
+  padding-top:4px;
+  padding-bottom:4px;
+  gap:24px;
+}
+.site-header.logo-header .brand-logo{
+  flex:0 0 auto;
+  min-width:0;
+  gap:0;
+}
+.site-header.logo-header .brand-logo-image{
+  width:216px;
+  height:auto;
+  max-width:100%;
+}
+.site-header.logo-header .main-nav a{white-space:nowrap;}
+@media (max-width:1000px){
+  .site-header.logo-header{
+    position:relative;
+    min-height:88px;
+    padding-top:4px;
+    padding-bottom:4px;
+  }
+  .site-header.logo-header .brand-logo-image{width:160px;}
+  .site-header.logo-header .menu-toggle{display:block;}
+  .site-header.logo-header .main-nav{
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    z-index:20;
+    background:#fff;
+    padding:22px 24px;
+    box-shadow:0 12px 25px rgba(0,0,0,.12);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .site-header.logo-header .main-nav.open{display:flex;}
+}
+
+/* Footer logo only: display the original FG emblem from the existing new logo.
+   Preserve the footer's layout, live text, and links. */
+.brand-footer .footer-monogram-wrap{
+  position:relative;
+}
+.brand-footer .footer-monogram{
+  opacity:0;
+}
+.brand-footer .footer-monogram-wrap::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:100%;
+  aspect-ratio:2.15;
+  background-image:url("assets/fg-technology-search-new-logo.png");
+  background-repeat:no-repeat;
+  background-size:158% auto;
+  background-position:50% 16.5%;
+  filter:invert(1) grayscale(1) brightness(2.3) contrast(1.18);
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
