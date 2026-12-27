@@ -534,39 +534,3 @@ img,svg{display:block}
   mix-blend-mode:screen;
   pointer-events:none;
 }
-
-/* Header logo only: more visible metallic light sweep. */
-.site-header.logo-header .brand-logo{
-  position:relative;
-  isolation:isolate;
-}
-.site-header.logo-header .brand-logo::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background-image:linear-gradient(110deg,
-    transparent 37%,
-    rgba(255,255,255,.12) 41%,
-    rgba(255,255,255,.38) 46%,
-    rgba(255,255,255,.82) 50%,
-    rgba(255,255,255,.38) 54%,
-    rgba(255,255,255,.12) 59%,
-    transparent 63%);
-  background-size:300% 100%;
-  background-repeat:no-repeat;
-  background-position:100% 50%;
-  mix-blend-mode:screen;
-  animation:fg-logo-metallic-shine 6s linear infinite;
-}
-@keyframes fg-logo-metallic-shine{
-  0%{background-position:100% 50%;}
-  72%,100%{background-position:0% 50%;}
-}
-@media (prefers-reduced-motion:reduce){
-  .site-header.logo-header .brand-logo::after{
-    animation:none;
-    display:none;
-  }
-}
