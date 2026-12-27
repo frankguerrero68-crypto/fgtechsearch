@@ -534,3 +534,38 @@ img,svg{display:block}
   mix-blend-mode:screen;
   pointer-events:none;
 }
+
+/* Header logo only: subtle metallic light sweep, with no layout motion. */
+.site-header.logo-header .brand-logo{
+  position:relative;
+  isolation:isolate;
+}
+.site-header.logo-header .brand-logo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(110deg,
+    transparent 40%,
+    rgba(255,255,255,.08) 44%,
+    rgba(255,255,255,.26) 48%,
+    rgba(255,255,255,.48) 50%,
+    rgba(255,255,255,.26) 52%,
+    rgba(255,255,255,.08) 56%,
+    transparent 60%);
+  background-size:300% 100%;
+  background-repeat:no-repeat;
+  background-position:100% 50%;
+  mix-blend-mode:screen;
+  animation:fg-logo-metallic-shine 9s linear infinite;
+}
+@keyframes fg-logo-metallic-shine{
+  0%,12%{background-position:100% 50%;}
+  44%,100%{background-position:0% 50%;}
+}
+@media (prefers-reduced-motion:reduce){
+  .site-header.logo-header .brand-logo::after{
+    animation:none;
+    display:none;
+  }
+}
